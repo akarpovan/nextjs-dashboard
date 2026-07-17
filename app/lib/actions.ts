@@ -156,8 +156,11 @@ export async function deleteInvoice(id: string) {
         await sql`DELETE FROM invoices WHERE id = ${id}`;
         revalidatePath('/dashboard/invoices');
     } catch (error) {
-        return { message: 'Database Error: Failed to Delete Invoice.' };
+        // return { message: 'Database Error: Failed to Delete Invoice.' };
+        console.error('Error deleting invoice:', error);
+        throw new Error('Failed to delete invoice');
     }
+    redirect('/dashboard/invoices');
 }
 
 export async function authenticate(
